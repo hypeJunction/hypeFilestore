@@ -228,7 +228,9 @@ class Factory {
 			$file->open('write');
 			$file->close();
 		}
-		$file->mimetype = $file->detectMimeType();
+		$path = $file->getFilenameOnFilestore();
+		$file->save();
+		$file->mimetype = is_file($path) ? mime_content_type($path) : 'application/octet-stream';
 
 		return $file;
 	}
@@ -273,10 +275,10 @@ class Factory {
 		if (headers_sent()) {
 			exit;
 		}
-		$ha = access_get_show_hidden_status();
-		access_show_hidden_entities(true);
 		$entity_guid = get_input('guid');
-		$entity = get_entity($entity_guid);
+		$entity = elgg_call(ELGG_SHOW_DISABLED_ENTITIES | ELGG_IGNORE_ACCESS, function () use ($entity_guid) {
+			return get_entity($entity_guid);
+		});
 		if (!$entity) {
 			exit;
 		}
@@ -294,7 +296,6 @@ class Factory {
 			exit;
 		}
 		$mimetype = ($entity->mimetype) ? $entity->mimetype : 'image/jpeg';
-		access_show_hidden_entities($ha);
 		header("Content-type: $mimetype");
 		header("Etag: $etag");
 		header('Expires: ' . date('r', time() + 864000));
