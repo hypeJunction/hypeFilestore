@@ -52,7 +52,7 @@ class Config {
 	public static function factory() {
 		// Try lowercase canonical (Elgg 4.x Iron Law 6) then camelCase fallback
 		// for transitional 3.x environments where the dir is still mixed-case.
-		$plugin = \elgg_get_plugin_from_id(self::PLUGIN_ID) ?: \elgg_get_plugin_from_id('hypeFilestore');
+		$plugin = \elgg_get_plugin_from_id(self::PLUGIN_ID);
 
 		return new Config($plugin);
 	}

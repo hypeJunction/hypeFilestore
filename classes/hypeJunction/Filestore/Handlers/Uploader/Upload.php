@@ -136,7 +136,7 @@ class Upload {
 	 * @return string
 	 */
 	public function detectMimeType() {
-		return ElggFile::detectMimeType($this->tmp_name, $this->type);
+		return (is_file($this->tmp_name) ? mime_content_type($this->tmp_name) : false) ?: $this->type;
 	}
 
 	/**
