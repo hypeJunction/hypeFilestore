@@ -29,7 +29,7 @@
         "ext-xml": "*",
         "ext-curl": "*",
         "ext-gd": "*",
-        "elgg/elgg": "~7.0.0",
+        "elgg/elgg": "^7.0",
         "composer/installers": "^2.0"
     },
     "config": {
